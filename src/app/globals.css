@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #191b16;
+  --color-olive-950: #171c13;
+  --color-olive-900: #20271a;
+  --color-olive-800: #2c3624;
+  --color-olive-700: #3f4d34;
+  --color-olive-200: #c3cab6;
+  --color-timber-700: #754218;
+  --color-timber-600: #8d5223;
+  --color-timber-400: #d39a5e;
+  --color-timber-300: #e2b481;
+  --color-paper: #f4f3ed;
+  --color-stone-200: #e3e1d7;
+  --color-stone-300: #cbc8bb;
+  --color-stone-600: #5c5c52;
+  --color-error: #9c2b1c;
+
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-timber-600);
+    color: var(--color-paper);
+  }
+
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+/* Archivo's width axis gives headings the broad, planted look of a sign board. */
+@utility display {
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+}
+
+@utility heading-xl {
+  font-weight: 700;
+  font-stretch: 112%;
+  font-size: clamp(2rem, 4.3vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+
+@utility heading-md {
+  font-weight: 650;
+  font-stretch: 108%;
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+@utility lede {
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.6;
+}
+
+/* Runs to the edge of the window while its first panel lines up with `shell`. */
+@utility rail {
+  --edge: calc(
+    max(0px, (100vw - 90rem) / 2) + clamp(1.25rem, 4.5vw, 4.5rem)
+  );
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Photographs ease into place as they scroll into view. Purely decorative:
+   without support, or with reduced motion, they are simply in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+
+  .hero-image {
+    animation: settle 2.6s var(--ease-settle) both;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.06;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
